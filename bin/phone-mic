@@ -31,8 +31,13 @@ elif [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/phone-mic/device" ]]; then
 fi
 
 EXTRA_ARGS=()
+USB=0
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        -u|--usb)
+            USB=1
+            shift
+            ;;
         -p|--port)
             PORT="$2"
             shift 2
@@ -53,10 +58,19 @@ while [[ $# -gt 0 ]]; do
 done
 
 TARGET="$HOST:$PORT"
-echo "Target Android device: $TARGET"
 
 # Ensure ADB is running
 adb start-server >/dev/null 2>&1
+
+# --usb: use the first phone connected by USB cable instead of the wireless target
+if [ "$USB" -eq 1 ]; then
+    TARGET=$(adb devices | awk 'NR>1 && $2=="device" && $1 !~ /:/ {print $1; exit}')
+    if [ -z "$TARGET" ]; then
+        echo "Error: no phone found on USB. Plug it in and allow USB debugging."
+        exit 1
+    fi
+fi
+echo "Target Android device: $TARGET"
 
 # Check device state for this specific target
 DEVICE_STATE=$(adb -s "$TARGET" get-state 2>/dev/null || true)

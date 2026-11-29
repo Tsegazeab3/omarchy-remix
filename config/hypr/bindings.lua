@@ -93,6 +93,10 @@ hl.unbind("SUPER + SHIFT + S")
 -- Bind SUPER + SHIFT + S to move the current window to the scratchpad
 o.bind("SUPER + SHIFT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 
+-- Screenshot
+o.bind("ALT + SHIFT + S", "Screenshot", "omarchy-capture-screenshot")
+o.bind("ALT + S", "Extract text (OCR) from screenshot", "omarchy-capture-text")
+
 -- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
 hl.unbind("SUPER + SHIFT + F")
 o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })

@@ -9,4 +9,4 @@ o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/DCCC6B8CCC6B602E --no-user
 
 -- MindGate: morning journal gate + site watcher. `--start` launches both under decoy process
 -- names; each restarts the other if it dies. See ~/Work/mindgate/src/mindgate/guard.py.
--- (disabled after exams) o.exec_on_start("$HOME/.local/bin/mindgate --start >/dev/null 2>&1 &")
+o.exec_on_start("$HOME/.local/bin/mindgate --start >/dev/null 2>&1 &")

@@ -119,3 +119,6 @@ end
 -- (Replaces the default omarchy-system-lid-close binding.)
 o.rebind("switch:on:Lid Switch", nil, "lid-close-handler", { locked = true })
 o.rebind("switch:on:Apple SMC power/lid events", nil, "lid-close-handler", { locked = true })
+
+-- MindPad: to-do list + notes (Super+N was unbound)
+o.bind("SUPER + N", "MindPad", "$HOME/.local/bin/mindgate --pad")

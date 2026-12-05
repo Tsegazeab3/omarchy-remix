@@ -9,3 +9,6 @@ o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/DCCC6B8CCC6B602E --no-user
 
 -- MindGate autostart disabled:
 -- o.exec_on_start("$HOME/.local/bin/mindgate --start >/dev/null 2>&1 &")
+
+-- MindPad: stays hidden until Super+N; shows due-time reminders.
+o.exec_on_start("$HOME/.local/bin/mindgate --pad-app >/dev/null 2>&1 &")

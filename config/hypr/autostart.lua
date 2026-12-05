@@ -7,8 +7,9 @@ o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/96DC57B5DC578E7D --no-user
 o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/DCCC6B8CCC6B602E --no-user-interaction >/dev/null 2>&1 &")
 
 
--- MindGate autostart disabled:
--- o.exec_on_start("$HOME/.local/bin/mindgate --start >/dev/null 2>&1 &")
+-- MindGate: site watcher (watching tracker, YouTube/LinkedIn/Pirate Bay/Prime Video intent
+-- questions, 23:00 bedtime lock) + its buddy supervisor (journal gate is off in config.toml).
+o.exec_on_start("$HOME/.local/bin/mindgate --start >/dev/null 2>&1 &")
 
 -- MindPad: stays hidden until Super+N; shows due-time reminders.
 o.exec_on_start("$HOME/.local/bin/mindgate --pad-app >/dev/null 2>&1 &")

@@ -21,7 +21,7 @@ require("hypr.input")
 require("hypr.bindings")
 require("hypr.looknfeel")
 require("hypr.autostart")
--- require("hypr.mindgate")
+require("hypr.mindgate")  -- fullscreen + keyboard lock for the bedtime window
 require("hypr.mindpad")
 
 -- Toggle config flags dynamically.

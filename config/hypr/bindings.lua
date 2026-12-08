@@ -122,3 +122,7 @@ o.rebind("switch:on:Apple SMC power/lid events", nil, "lid-close-handler", { loc
 
 -- MindPad: to-do list + notes (Super+N was unbound)
 o.bind("SUPER + N", "MindPad", "$HOME/.local/bin/mindgate --pad")
+
+-- Media track navigation (Alt + , / Alt + .)
+o.bind("ALT + comma", "Previous track", { ipc = "media.previous" }, { locked = true })
+o.bind("ALT + period", "Next track", { ipc = "media.next" }, { locked = true })

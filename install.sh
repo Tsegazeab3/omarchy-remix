@@ -35,6 +35,17 @@ while IFS= read -r -d '' f; do
   place "$f" "$HOME/.config/${f#config/}"
 done < <(find config -type f -print0)
 
+while IFS= read -r -d '' f; do
+  run chmod +x "$HOME/.config/${f#config/}"
+done < <(find config -type f -perm -u+x -print0)
+
+echo "== tmux plugins (tpm)"
+if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
+  run mkdir -p "$HOME/.tmux/plugins"
+  run git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+fi
+run "$HOME/.tmux/plugins/tpm/bin/install_plugins" >/dev/null || true
+
 echo "== scripts -> ~/.local/bin"
 for f in bin/*; do
   place "$f" "$HOME/.local/bin/$(basename "$f")"

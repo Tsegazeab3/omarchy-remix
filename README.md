@@ -45,7 +45,27 @@ The defaults that used to sit on J/K/L move to the physical Win key (Alt after t
 **tmux follows the same idea** ([`tmux.conf`](config/tmux/tmux.conf)): `C-b` prefix with Omarchy's
 `C-Space` kept as a second prefix, `Alt + h/j/k/l` pane movement with no prefix, `v`/`s` splits,
 1M lines of scrollback, mouse, OSC 52 clipboard, extended keys for kitty. It reloads itself
-whenever the Omarchy theme changes (a `theme-set` hook).
+whenever the Omarchy theme changes (a `theme-set` hook). `install.sh` sets up
+[tpm](https://github.com/tmux-plugins/tpm) and its plugins (sensible, yank, resurrect, continuum).
+
+| Keys | Does |
+|---|---|
+| `Alt + h/j/k/l` (or `prefix` `h/j/k/l`) | Move between panes |
+| `prefix` `H/J/K/L` | Resize pane |
+| `prefix` `v` / `s` | Split side by side / stacked |
+| `Alt + Enter` / `Alt + Shift + Enter` | Split stacked / side by side, no prefix |
+| `prefix` `c` or `t` | New window in the current directory |
+| `prefix` `1`…`0` (or `!`…`)`) | Jump to window 1–10 |
+| `Alt + ←/→`, `Shift + ←/→` | Previous / next window |
+| `Alt + Shift + ←/→` | Move window left / right |
+| `prefix` `R` | Rename window |
+| `prefix` `q` / `x`, `Alt + Esc` | Kill pane |
+| `prefix` `C` / `K` | New / kill session |
+| `prefix` `P` / `N`, `Alt + ↑/↓` | Previous / next session |
+| `prefix` `f` | Fuzzy-find any pane across sessions ([`fzf-switch.sh`](config/tmux/fzf-switch.sh)) |
+| `prefix` `r` | Reload config |
+| `prefix` `?` | Keybindings cheat sheet |
+| copy mode `v` / `C-v` / `y` | Select / rectangle / copy |
 
 ### 2. The keyboard should also be the mouse
 

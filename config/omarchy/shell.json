@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "opaque",
     "layout": {
       "center": [],
       "centerBegin": [
@@ -34,9 +34,9 @@
           "id": "omarchy.elsewhen"
         },
         {
-          "id": "omarchy.clock",
           "format": "dddd HH:mm:ss",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         },
         {

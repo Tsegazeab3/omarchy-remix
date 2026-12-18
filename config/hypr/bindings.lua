@@ -24,11 +24,31 @@ o.bind("SUPER + TAB", "Focus on next window", hl.dsp.window.cycle_next())
 o.bind("SUPER + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top())
 o.bind("SUPER + SHIFT + TAB", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
 o.bind("SUPER + SHIFT + TAB", "Reveal active window on top", hl.dsp.window.alter_zorder({ mode = "bottom" }))
--- Physical Win+Tab (ALT here) switches monitors instead.
-hl.unbind("ALT + TAB")
-hl.unbind("ALT + SHIFT + TAB")
-o.bind("ALT + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
-o.bind("ALT + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
+-- Physical Win+Tab (ALT here) keeps Omarchy's default: cycle windows too.
+-- Switch monitors with Ctrl+Win+Tab (Omarchy default).
+
+-- Tapping the physical Win key alone opens the Omarchy menu, but not after Win+Tab:
+-- letting go of Win before Tab used to pop the menu (search bar) open.
+omarchy_win_combo = false
+local function mark_win_combo() omarchy_win_combo = true end
+o.bind("ALT + TAB", nil, mark_win_combo, { non_consuming = true, transparent = true })
+o.bind("ALT + SHIFT + TAB", nil, mark_win_combo, { non_consuming = true, transparent = true })
+-- Reset only on a real new press of Win. A held key repeats its "pressed" event when it comes
+-- from the Windows PC through Lan Mouse, and those repeats must not clear the Win+Tab mark.
+omarchy_win_held = false
+local function win_down()
+  if not omarchy_win_held then omarchy_win_held = true; omarchy_win_combo = false end
+end
+local function win_up() omarchy_win_held = false end
+local always = { non_consuming = true, transparent = true, ignore_mods = true }
+o.bind("Alt_L", nil, win_down, always)
+o.bind("Alt_R", nil, win_down, always)
+o.bind("Alt_L", nil, win_up, { release = true, non_consuming = true, transparent = true, ignore_mods = true })
+o.bind("Alt_R", nil, win_up, { release = true, non_consuming = true, transparent = true, ignore_mods = true })
+local function menu_on_win_tap()
+  if not omarchy_win_combo then hl.exec_cmd("omarchy-menu toggle") end
+  omarchy_win_combo = false
+end
 
 -- Fuzzy window switcher (unbind default Quake console from grave)
 hl.unbind("SUPER + grave")
@@ -75,8 +95,8 @@ o.bind("SUPER + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout curre
 o.bind("ALT + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout current next")
 
 -- Tap physical Windows key alone to toggle Omarchy menu
-o.bind("ALT + Alt_L", "Omarchy menu", "omarchy-menu toggle", { release = true })
-o.bind("ALT + Alt_R", "Omarchy menu", "omarchy-menu toggle", { release = true })
+o.bind("ALT + Alt_L", "Omarchy menu", menu_on_win_tap, { release = true })
+o.bind("ALT + Alt_R", "Omarchy menu", menu_on_win_tap, { release = true })
 
 -- Local AI Scratchpad (SUPER + A)
 o.bind("SUPER + A", "AI Scratchpad", "omarchy-launch-or-focus-tui --app-id=org.omarchy.ai-scratchpad ai-scratchpad")

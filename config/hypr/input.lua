@@ -64,3 +64,12 @@ hl.config({
 -- Enable touchpad gestures for moving focus (helpful on scrolling layout).
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
+
+-- Lan Mouse: keys from the Windows PC were already remapped there by PowerToys
+-- (Caps->Ctrl, LCtrl->Esc, Esc->Caps), so don't remap them a second time here.
+-- Alt/Win is still swapped: PowerToys leaves those alone.
+hl.device({
+  name = "hl-virtual-keyboard-lan-mouse",
+  kb_layout = "us,et",
+  kb_options = "shift:both_capslock_cancel,altwin:swap_alt_win",
+})

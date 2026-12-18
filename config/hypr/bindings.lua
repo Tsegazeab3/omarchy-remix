@@ -24,8 +24,10 @@ o.bind("SUPER + TAB", "Focus on next window", hl.dsp.window.cycle_next())
 o.bind("SUPER + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top())
 o.bind("SUPER + SHIFT + TAB", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
 o.bind("SUPER + SHIFT + TAB", "Reveal active window on top", hl.dsp.window.alter_zorder({ mode = "bottom" }))
--- Physical Win+Tab (ALT here) keeps Omarchy's default: cycle windows too.
--- Switch monitors with Ctrl+Win+Tab (Omarchy default).
+-- Only physical Alt+Tab switches windows: take Omarchy's default physical Win+Tab
+-- (ALT+TAB here) off. Switch monitors with Ctrl+Win+Tab (Omarchy default).
+hl.unbind("ALT + TAB")
+hl.unbind("ALT + SHIFT + TAB")
 
 -- Tapping the physical Win key alone opens the Omarchy menu, but not after Win+Tab:
 -- letting go of Win before Tab used to pop the menu (search bar) open.

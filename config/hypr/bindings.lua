@@ -19,8 +19,16 @@
 -- (Previously bound to 'Next workspace' and 'Previous workspace')
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
-o.bind("SUPER + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
-o.bind("SUPER + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
+-- Physical Alt+Tab (SUPER here, keys are swapped) cycles windows like on Windows.
+o.bind("SUPER + TAB", "Focus on next window", hl.dsp.window.cycle_next())
+o.bind("SUPER + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top())
+o.bind("SUPER + SHIFT + TAB", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
+o.bind("SUPER + SHIFT + TAB", "Reveal active window on top", hl.dsp.window.alter_zorder({ mode = "bottom" }))
+-- Physical Win+Tab (ALT here) switches monitors instead.
+hl.unbind("ALT + TAB")
+hl.unbind("ALT + SHIFT + TAB")
+o.bind("ALT + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
+o.bind("ALT + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
 
 -- Fuzzy window switcher (unbind default Quake console from grave)
 hl.unbind("SUPER + grave")

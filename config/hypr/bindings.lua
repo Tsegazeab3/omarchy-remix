@@ -19,12 +19,25 @@
 -- (Previously bound to 'Next workspace' and 'Previous workspace')
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
--- Physical Alt+Tab (SUPER here, keys are swapped) cycles windows like on Windows.
-o.bind("SUPER + TAB", "Focus on next window", hl.dsp.window.cycle_next())
-o.bind("SUPER + TAB", "Reveal active window on top", hl.dsp.window.bring_to_top())
-o.bind("SUPER + SHIFT + TAB", "Focus on previous window", hl.dsp.window.cycle_next({ next = false }))
-o.bind("SUPER + SHIFT + TAB", "Reveal active window on top", hl.dsp.window.alter_zorder({ mode = "bottom" }))
--- Only physical Alt+Tab switches windows: take Omarchy's default physical Win+Tab
+-- Physical Alt+Tab (SUPER here, keys are swapped): with two or more monitors it toggles
+-- between them; with only one it cycles windows like on Windows. Checked on every press, so it
+-- works the same from the laptop keyboard and from the other PC's keyboard through Lan Mouse.
+local function alt_tab(forward)
+  return function()
+    if #hl.get_monitors() > 1 then
+      hl.dispatch(hl.dsp.focus({ monitor = forward and "+1" or "-1" }))
+    elseif forward then
+      hl.dispatch(hl.dsp.window.cycle_next())
+      hl.dispatch(hl.dsp.window.bring_to_top())
+    else
+      hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
+      hl.dispatch(hl.dsp.window.alter_zorder({ mode = "bottom" }))
+    end
+  end
+end
+o.bind("SUPER + TAB", "Next monitor (or window)", alt_tab(true))
+o.bind("SUPER + SHIFT + TAB", "Previous monitor (or window)", alt_tab(false))
+-- Only physical Alt+Tab switches: take Omarchy's default physical Win+Tab
 -- (ALT+TAB here) off. Switch monitors with Ctrl+Win+Tab (Omarchy default).
 hl.unbind("ALT + TAB")
 hl.unbind("ALT + SHIFT + TAB")

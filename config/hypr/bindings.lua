@@ -19,13 +19,27 @@
 -- (Previously bound to 'Next workspace' and 'Previous workspace')
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
+-- Pointer jumps are off (cursor.no_warps, for Lan Mouse), but focus follows the pointer, so focus
+-- sent to another monitor got pulled back. Bring the pointer along only when the monitor changes;
+-- it lands mid-window, away from the screen edges Lan Mouse watches.
+local function focus_with_pointer(target)
+  hl.dispatch(hl.dsp.focus(target))
+  local m, w = hl.get_active_monitor(), hl.get_active_window()
+  if w and w.monitor then m = w.monitor end
+  local under = hl.get_monitor_at_cursor()
+  if not m or (under and under.name == m.name) then return end
+  local x, y = m.x + m.width / m.scale / 2, m.y + m.height / m.scale / 2
+  if w then x, y = w.at.x + w.size.x / 2, w.at.y + w.size.y / 2 end
+  hl.dispatch(hl.dsp.cursor.move({ x = math.floor(x), y = math.floor(y) }))
+end
+
 -- Physical Alt+Tab (SUPER here, keys are swapped): with two or more monitors it toggles
 -- between them; with only one it cycles windows like on Windows. Checked on every press, so it
 -- works the same from the laptop keyboard and from the other PC's keyboard through Lan Mouse.
 local function alt_tab(forward)
   return function()
     if #hl.get_monitors() > 1 then
-      hl.dispatch(hl.dsp.focus({ monitor = forward and "+1" or "-1" }))
+      focus_with_pointer({ monitor = forward and "+1" or "-1" })
     elseif forward then
       hl.dispatch(hl.dsp.window.cycle_next())
       hl.dispatch(hl.dsp.window.bring_to_top())
@@ -79,10 +93,10 @@ hl.unbind("SUPER + K")
 hl.unbind("SUPER + L")
 
 -- Vim-style pane navigation (Super + H/J/K/L)
-o.bind("SUPER + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
-o.bind("SUPER + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
-o.bind("SUPER + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
-o.bind("SUPER + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
+o.bind("SUPER + H", "Focus on left window", function() focus_with_pointer({ direction = "l" }) end)
+o.bind("SUPER + J", "Focus on below window", function() focus_with_pointer({ direction = "d" }) end)
+o.bind("SUPER + K", "Focus on above window", function() focus_with_pointer({ direction = "u" }) end)
+o.bind("SUPER + L", "Focus on right window", function() focus_with_pointer({ direction = "r" }) end)
 
 -- Swap windows with Super + Shift + H/J/K/L
 o.bind("SUPER + SHIFT + H", "Swap window to the left", hl.dsp.window.swap({ direction = "l" }))

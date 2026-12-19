@@ -9,6 +9,10 @@ hl.config({
   },
 })
 
+-- The pointer can drift a pixel or so by itself, which handed focus straight back to the window
+-- under it after a keyboard switch. Only follow the mouse once it has really moved.
+hl.config({ input = { follow_mouse_threshold = 30 } })
+
 
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input

@@ -49,6 +49,9 @@
       "left": [
         {
           "id": "t.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
         }
       ],
       "right": [

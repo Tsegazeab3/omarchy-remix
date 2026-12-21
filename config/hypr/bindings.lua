@@ -183,3 +183,25 @@ o.bind("SUPER + N", "MindPad", "$HOME/.local/bin/mindgate --pad")
 -- Media track navigation (Alt + , / Alt + .)
 o.bind("ALT + comma", "Previous track", { ipc = "media.previous" }, { locked = true })
 o.bind("ALT + period", "Next track", { ipc = "media.next" }, { locked = true })
+
+-- After a keyboard switch (workspace change or Alt+Tab), put the pointer in the middle of the
+-- window that now has focus, so focus and pointer agree. Mid-window keeps it away from the screen
+-- edges Lan Mouse watches. Skipped when the pointer is already inside that window.
+local function pointer_to_active()
+  local w = hl.get_active_window()
+  if not w or not w.at or not w.size then return end
+  local c = hl.get_cursor_pos and hl.get_cursor_pos()
+  local cx, cy = c and (c.x or c[1]), c and (c.y or c[2])
+  if cx and cy and cx >= w.at.x and cx < w.at.x + w.size.x and cy >= w.at.y and cy < w.at.y + w.size.y then return end
+  hl.dispatch(hl.dsp.cursor.move({ x = math.floor(w.at.x + w.size.x / 2), y = math.floor(w.at.y + w.size.y / 2) }))
+end
+local function pointer_to_active_soon()
+  hl.timer(pointer_to_active, { type = "oneshot", timeout = 30 })
+end
+hl.on("workspace.active", pointer_to_active_soon)
+local function alt_tab_with_pointer(forward)
+  local run = alt_tab(forward)
+  return function() run(); pointer_to_active_soon() end
+end
+o.rebind("SUPER + TAB", "Next monitor (or window)", alt_tab_with_pointer(true))
+o.rebind("SUPER + SHIFT + TAB", "Previous monitor (or window)", alt_tab_with_pointer(false))

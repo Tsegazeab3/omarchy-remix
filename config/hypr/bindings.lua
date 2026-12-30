@@ -209,3 +209,24 @@ o.bind("SUPER + N", "MindPad", "$HOME/.local/bin/mindgate-habits --pad")
 o.bind("SUPER + ALT + N", "Split goals into tasks", "$HOME/.local/bin/mindgate-habits --ask")
 o.window({ class = "^mindgate-pad$", title = "^MindPad$" }, { float = true, center = true, size = { 1000, 660 } })
 o.window({ class = "^mindgate-habits$", title = "^New tasks$" }, { float = true, center = true, size = { 620, 150 } })
+
+-- Ctrl+W deletes the previous word in Brave/Chromium/Obsidian instead of closing the tab (close tabs with
+-- Ctrl+Q). The bind is switched on only while a browser is focused, so other apps get the real Ctrl+W.
+local ctrl_w_word = hl.bind("CTRL + W", function()
+  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "BackSpace", state = "down" }))
+  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "BackSpace", state = "up" }))
+end, { description = "Delete word (browser)", repeating = true })
+-- Ctrl+Q closes the tab (sends the browser its own Ctrl+W).
+local ctrl_q_tab = hl.bind("CTRL + Q", function()
+  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "W", state = "down" }))
+  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "W", state = "up" }))
+end, { description = "Close tab (browser)" })
+local function ctrl_w_for_focused()
+  local w = hl.get_active_window()
+  local class = w and w.class and w.class:lower() or ""
+  local browser = class:match("^brave") ~= nil or class:match("^chromium") ~= nil or class:match("obsidian") ~= nil
+  ctrl_w_word:set_enabled(browser)
+  ctrl_q_tab:set_enabled(browser)
+end
+hl.on("window.active", ctrl_w_for_focused)
+ctrl_w_for_focused()

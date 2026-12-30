@@ -7,3 +7,7 @@ o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/96DC57B5DC578E7D --no-user
 o.exec_on_start("udisksctl mount -b /dev/disk/by-uuid/DCCC6B8CCC6B602E --no-user-interaction >/dev/null 2>&1 &")
 
 
+
+-- MindGate Habits (remove these two lines to turn it off)
+o.window({ class = "^mindgate-habits$", title = "^MindGate Habits$" }, { fullscreen = true, pin = true, stay_focused = true })
+o.exec_on_start("$HOME/Work/mindgate-habits/mindgate-habits >/dev/null 2>&1 &")

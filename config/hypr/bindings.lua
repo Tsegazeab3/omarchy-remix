@@ -203,3 +203,9 @@ local function alt_tab_with_pointer(forward)
 end
 o.rebind("SUPER + TAB", "Next monitor (or window)", alt_tab_with_pointer(true))
 o.rebind("SUPER + SHIFT + TAB", "Previous monitor (or window)", alt_tab_with_pointer(false))
+
+-- MindGate Habits: type goals, get tasks in the Obsidian daily note
+o.bind("SUPER + N", "MindPad", "$HOME/.local/bin/mindgate-habits --pad")
+o.bind("SUPER + ALT + N", "Split goals into tasks", "$HOME/.local/bin/mindgate-habits --ask")
+o.window({ class = "^mindgate-pad$", title = "^MindPad$" }, { float = true, center = true, size = { 1000, 660 } })
+o.window({ class = "^mindgate-habits$", title = "^New tasks$" }, { float = true, center = true, size = { 620, 150 } })
